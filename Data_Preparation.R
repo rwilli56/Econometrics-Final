@@ -198,6 +198,23 @@ sum(!is.finite(cleanData$LogSpending))
 sum(!is.finite(cleanData$LogGDP))
 sum(!is.finite(cleanData$LogMortality))
 
+# Income group based on each country's average GDP per capita (stays fixed across years)
+country_gdp <- cleanData %>%
+  group_by(iso3_code) %>%
+  summarise(avgGDP = mean(GDPPerCapita))
+
+country_gdp$IncomeGroup <- cut(
+  country_gdp$avgGDP,
+  breaks = quantile(country_gdp$avgGDP, probs = c(0, .25, .5, .75, 1)),
+  labels = c("Low", "Lower-Middle", "Upper-Middle", "High"),
+  include.lowest = TRUE
+)
+
+cleanData <- left_join(cleanData, country_gdp %>% select(iso3_code, IncomeGroup),
+                       by = "iso3_code")
+cleanData$IncomeGroup <- factor(cleanData$IncomeGroup,
+                                levels = c("Low", "Lower-Middle", "Upper-Middle", "High"))
+
 # Export final dataset
 write.csv(cleanData, "Final_Health_Data.csv", row.names = FALSE)
 
