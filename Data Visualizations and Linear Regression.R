@@ -53,6 +53,6 @@ summary(model3)
 
 coef(model3)[c("log(OOPPerPerson)", "log(OtherPerPerson)", "LogGDP")]
 
-# model 3 specifications with UnderFiveMortality as the dependent variable
+# Uses model 3 specifications with UnderFiveMortality as the dependent variable
 model4 <- lm(UnderFiveMortality ~ log(OOPPerPerson) + log(OtherPerPerson) + LogGDP + factor(iso3_code) + factor(year), data = myData)
 summary(model4)
