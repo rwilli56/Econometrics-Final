@@ -131,7 +131,3 @@ out <- t(sapply(1:4, function(i) {
 }))
 rownames(out) <- grp
 round(out, 3)
-
-# Uses model 3 specifications with UnderFiveMortality as the dependent variable
-model4 <- lm(UnderFiveMortality ~ log(OOPPerPerson) + log(OtherPerPerson) + LogGDP + factor(iso3_code) + factor(year), data = myData)
-summary(model4)
