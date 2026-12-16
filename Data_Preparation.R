@@ -2,7 +2,7 @@
 
 options(scipen = 999)
 options(digits = 10)
-setwd("/Users/antoinettetorio/Downloads")
+setwd("INSERT WORKING DIRECTORY")
 
 library(dplyr)
 library(tidyr)
