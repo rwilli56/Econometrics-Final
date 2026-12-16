@@ -80,7 +80,6 @@ model3_trim <- lm(LifeExpectancy ~ log(OOPPerPerson) + log(OtherPerPerson) + Log
 coef(model3)[c("log(OOPPerPerson)", "log(OtherPerPerson)", "LogGDP")]
 coef(model3_trim)[c("log(OOPPerPerson)", "log(OtherPerPerson)", "LogGDP")]
 
-<<<<<<< HEAD
 # Clustered Results
 coeftest(model3, vcov = vcovCL(model3, cluster = ~iso3_code))[
   c("log(OOPPerPerson)", "log(OtherPerPerson)", "LogGDP"), ]
@@ -132,8 +131,7 @@ out <- t(sapply(1:4, function(i) {
 }))
 rownames(out) <- grp
 round(out, 3)
-=======
+
 # Uses model 3 specifications with UnderFiveMortality as the dependent variable
 model4 <- lm(UnderFiveMortality ~ log(OOPPerPerson) + log(OtherPerPerson) + LogGDP + factor(iso3_code) + factor(year), data = myData)
 summary(model4)
->>>>>>> 17f583b3dc9f9983c8ebbf9d78ad1be05d078385
